@@ -14,11 +14,12 @@ Download from https://static.rust-lang.org/dist/cargo-0.19.0-x86_64-unknown-linu
 
 ```
 git clone https://github.com/ebfull/powersoftau
+cd powersoftau
 ```
 
 # Modify `pairing` dependency
 
-`Cargo.toml`:
+Until https://github.com/ebfull/pairing/pull/72 is merged, you have to modify `Cargo.toml`:
 
 ```diff
 -pairing = "0.13.0"
@@ -28,3 +29,5 @@ git clone https://github.com/ebfull/powersoftau
 # Build
 
 `cargo build --release`
+
+The binaries will be in `target/release`
