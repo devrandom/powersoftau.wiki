@@ -12,6 +12,10 @@ Download from https://static.rust-lang.org/dist/cargo-0.19.0-x86_64-unknown-linu
 
 # Check out `powersoftau`
 
+```
+git clone https://github.com/ebfull/powersoftau
+```
+
 # Modify `pairing` dependency
 
 `Cargo.toml`:
