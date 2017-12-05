@@ -2,28 +2,24 @@
 
 Build `rustc` via https://github.com/devrandom/trust-rust .  This will take 2-3 hours.
 
-Use the instructions in the [Use section](https://github.com/devrandom/trust-rust#use) to put `rustc` in your path.
+Use the instructions in the [USE section](https://github.com/devrandom/trust-rust#use) to put `rustc` in your path.
 
 # Build `cargo`
 
-For now, we have to use the distributed `cargo`, because the mrustc built `cargo` does not support TLS.  FIXME.
+Copy the `mrustc` built `cargo` into the path.  This doesn't support TLS, so it can't access the network.
 
-Download from https://static.rust-lang.org/dist/cargo-0.19.0-x86_64-unknown-linux-gnu.tar.gz, install and add to path.
+```
+cp mrustc/stage0/bin/cargo trusted/bin/cargo
+```
 
 # Check out `powersoftau`
 
+This fork of `powersoftau` is modified to not require network access during build.  It vendors all the dependencies, and modifies `pairing` to be Rust 1.19 compatible.
+
 ```
-git clone https://github.com/ebfull/powersoftau
+git clone https://github.com/devrandom/powersoftau
 cd powersoftau
-```
-
-# Modify `pairing` dependency
-
-Until https://github.com/ebfull/pairing/pull/72 is merged, you have to modify `Cargo.toml`:
-
-```diff
--pairing = "0.13.0"
-+pairing = {git="https://github.com/devrandom/pairing.git", rev="rust_1_19_compat"}
+git checkout devrandom-trusted
 ```
 
 # Build
